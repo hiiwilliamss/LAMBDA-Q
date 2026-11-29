@@ -9,10 +9,30 @@ import yfinance as yf
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="LAMBDA-Q API", version="0.1.0")
 import os
-origins = [s.strip() for s in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if s.strip()]
-app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET"], allow_headers=["*"])
+
+app = FastAPI(title="LAMBDA-Q API", version="0.1.0")
+
+origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://lambda-q-pi.vercel.app",
+]
+
+# Allow additional origins through environment variables
+extra_origins = os.getenv("CORS_ORIGINS", "")
+origins.extend(
+    origin.strip()
+    for origin in extra_origins.split(",")
+    if origin.strip()
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
 ALLOWED = ("NVDA", "AMD", "MSFT", "GOOGL", "AMZN", "AVGO", "SPY", "META", "TSM", "ORCL")
 PERIODS = ("3mo", "6mo", "1y", "2y", "5y")
 _cache = {}

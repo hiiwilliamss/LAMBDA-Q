@@ -1,6 +1,6 @@
 import {useEffect,useMemo,useState} from 'react';
-import {Activity,ArrowDownRight,ArrowUpRight,BarChart3,ExternalLink,GitBranch,Linkedin,RefreshCw,ShieldAlert} from 'lucide-react';
-import {Area,AreaChart,CartesianGrid,Line,LineChart,ResponsiveContainer,Tooltip,XAxis,YAxis,ScatterChart,Scatter,ZAxis,Cell,ReferenceLine} from 'recharts';
+import { Activity, BarChart3, ExternalLink, GitBranch, Linkedin, RefreshCw, ShieldAlert } from 'lucide-react';
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, ScatterChart, Scatter, ZAxis, Cell, ReferenceLine } from 'recharts';
 
 type Asset={ticker:string;weight:number;return:number;volatility:number;lastPrice:number};
 type Point={date:string;portfolio:number;drawdown:number;[ticker:string]:string|number};
@@ -9,7 +9,10 @@ const ALL=['NVDA','AMD','MSFT','GOOGL','AMZN','AVGO','SPY','META','TSM','ORCL'];
 const COLORS=['#b9f5cf','#a5a9ff','#ffc58e','#8dd7f1','#e5a4dc','#e4e6e9','#d9c86f','#9ab2f6'];
 const fmt=(v:number|null|undefined,d=2)=>v==null?'—':v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pct=(v:number|null|undefined)=>v==null?'—':`${v>0?'+':''}${fmt(v)}%`;
-const API=(import.meta.env.VITE_API_URL||'http://localhost:8000').replace(/\/$/,'');
+const API = (
+  import.meta.env.VITE_API_URL ||
+  'http://localhost:8000'
+).replace(/\/$/, '');
 const SHOW_LAMBDA_LOGO=import.meta.env.VITE_SHOW_LAMBDA_LOGO!=='false';
 function Panel({title,sub,children,wide=false}:{title:string;sub?:string;children:React.ReactNode;wide?:boolean}){return <section className={'panel '+(wide?'wide':'')}><div className="panelhead"><div><h2>{title}</h2>{sub&&<p>{sub}</p>}</div></div>{children}</section>}
 function App(){
